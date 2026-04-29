@@ -54,7 +54,6 @@ export default function AuthPage() {
         setIsLogin(true);
         setStep(1);
         setError(null);
-        setEmail('');
         setPassword('');
         setSuccess('Cadastro realizado com sucesso! Faça login para continuar.');
       }
