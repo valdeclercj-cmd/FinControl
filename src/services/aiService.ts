@@ -1,12 +1,24 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+let aiInstance: GoogleGenAI | null = null;
+
+function getAI() {
+  if (!aiInstance) {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      throw new Error("GEMINI_API_KEY is not set in environment variables.");
+    }
+    aiInstance = new GoogleGenAI({ apiKey });
+  }
+  return aiInstance;
+}
 
 export async function getFinancialInsights(transactions: any[]) {
   const prompt = `Based on the following transactions, provide 3 short financial insights or tips to help the user save money in ${transactions.length > 0 ? 'the language the user context implies' : 'English or Portuguese'}. Format as a JSON array of strings.
   Transactions: ${JSON.stringify(transactions.slice(0, 15))}`;
 
   try {
+    const ai = getAI();
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: prompt,
@@ -41,6 +53,7 @@ export async function getFinancialChatResponse(message: string, history: any[], 
   User Financial Context: ${financialContext}`;
 
   try {
+    const ai = getAI();
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: [
@@ -64,6 +77,7 @@ export async function suggestCategory(description: string) {
   const prompt = `Based on the description "${description}", suggest the best financial category from this list: Alimentação, Transporte, Lazer, Saúde, Educação, Shopping, Moradia, Outros. Respond with ONLY the category name.`;
 
   try {
+    const ai = getAI();
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: prompt,
