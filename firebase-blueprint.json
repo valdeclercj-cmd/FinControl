@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user profile data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Financial account balance",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "balance": { "type": "number" },
+        "currency": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "balance"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transaction record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "accountId": { "type": "string" },
+        "cardId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["income", "expense", "transfer"] },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] }
+      },
+      "required": ["userId", "amount", "type", "timestamp"]
+    },
+    "CreditCard": {
+      "title": "CreditCard",
+      "description": "Credit card details and limits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "limit": { "type": "number" },
+        "available": { "type": "number" },
+        "statementBalance": { "type": "number" },
+        "dueDate": { "type": "number" },
+        "cardNumber": { "type": "string" },
+        "expiry": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "blocked", "inactive"] }
+      },
+      "required": ["userId", "name", "limit", "available"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Credit card invoice record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cardId": { "type": "string" },
+        "month": { "type": "string" },
+        "year": { "type": "number" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "paid", "overdue"] },
+        "dueDate": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "cardId", "amount", "status"]
+    },
+    "Saving": {
+      "title": "Saving",
+      "description": "Vault savings goals",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "category": { "type": "string" }
+      },
+      "required": ["userId", "name", "currentAmount"]
+    },
+    "SpendingGoal": {
+      "title": "SpendingGoal",
+      "description": "Monthly spending budget for a category",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "limit": { "type": "number" },
+        "spent": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["userId", "category", "limit"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Gamification user badges",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "badgeId": { "type": "string" },
+        "title": { "type": "string" },
+        "unlockedAt": { "type": "string", "format": "date-time" },
+        "icon": { "type": "string" }
+      },
+      "required": ["userId", "badgeId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection"
+    },
+    "/accounts/{accountId}": {
+      "schema": "Account",
+      "description": "Account balances"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Transaction history"
+    },
+    "/creditCards/{cardId}": {
+      "schema": "CreditCard",
+      "description": "Credit card management"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Credit card invoices"
+    },
+    "/savings/{savingId}": {
+      "schema": "Saving",
+      "description": "Savings vaults"
+    },
+    "/spendingGoals/{goalId}": {
+      "schema": "SpendingGoal",
+      "description": "Monthly category budgets"
+    },
+    "/achievements/{achievementId}": {
+      "schema": "Achievement",
+      "description": "User achievements"
+    }
+  }
+}

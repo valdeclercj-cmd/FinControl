@@ -1,0 +1,8 @@
+{
+  "name": "NexFin",
+  "description": "Uma aplicação financeira moderna com dashboard, pagamentos, insights de IA e scanner OCR.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}
